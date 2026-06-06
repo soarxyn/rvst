@@ -15,7 +15,7 @@ pub enum  RiscvOp {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum FuKind {
+pub enum FunctionalKind {
     LoadStore,
     IntALU,
     IntMulDiv,
@@ -40,7 +40,7 @@ pub enum ExecResult {
 }
 
 pub trait Schedulable {
-    fn dispatch_target(&self) -> FuKind;
+    fn dispatch_target(&self) -> FunctionalKind;
 }
 
 pub trait Computable {
@@ -51,17 +51,17 @@ pub trait Op: Schedulable + Computable {}
 impl<T: Schedulable + Computable> Op for T {}
 
 impl Schedulable for RiscvOp {
-    fn dispatch_target(&self) -> FuKind {
+    fn dispatch_target(&self) -> FunctionalKind {
         use RiscvOp::*;
 
         match self {
-            Lb | Sb | Fld | Fsd => FuKind::LoadStore,
-            Beq | Jal | Jalr => FuKind::Branch,
-            Mul => FuKind::IntMulDiv,
-            Fadd => FuKind::FpAddSub,
-            Fmul => FuKind::FpMulDiv,
-            Nop => FuKind::None,
-            _ => FuKind::IntALU,
+            Lb | Sb | Fld | Fsd => FunctionalKind::LoadStore,
+            Beq | Jal | Jalr => FunctionalKind::Branch,
+            Mul => FunctionalKind::IntMulDiv,
+            Fadd => FunctionalKind::FpAddSub,
+            Fmul => FunctionalKind::FpMulDiv,
+            Nop => FunctionalKind::None,
+            _ => FunctionalKind::IntALU,
         }
     }
 }
