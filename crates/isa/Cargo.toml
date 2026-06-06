@@ -1,0 +1,6 @@
+[package]
+name = "isa"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
